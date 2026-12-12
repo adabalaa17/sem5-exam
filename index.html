@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sem 5 Exam Space — Osmania University BSc MECs</title>
+<meta name="description" content="Semester 5 exam notes, timetable, revision checklists and English story books for Osmania University BSc MECs, December 2026.">
+<style>
+:root{
+  --bg:#fff8ec; --card:#ffffff; --ink:#263238; --muted:#607080;
+  --accent:#e65100; --accent2:#1565c0; --green:#2e7d32;
+  --border:#f0ddc0; --soft:#fff3e0; --shadow:0 4px 18px rgba(90,50,0,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--accent2)}
+header{background:linear-gradient(135deg,#bf360c,#e65100 55%,#f57c00);color:#fff;padding:28px 18px 22px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,2.4rem)}
+header p{margin:2px 0;opacity:.95}
+.countdown{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:10px 18px;font-size:1.05rem}
+.countdown b{font-size:1.25rem}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fffdf8;border-bottom:1px solid var(--border);display:flex;gap:6px;overflow-x:auto;padding:10px 12px;-webkit-overflow-scrolling:touch}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:.95rem;cursor:pointer}
+nav.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+section.subject{display:none}
+section.subject.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 18px}
+.card h2{margin-top:0;color:var(--accent)}
+.card h3{color:var(--accent2);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #f3e5cf;vertical-align:top}
+th{color:var(--accent)}
+tr.next td{background:var(--soft);font-weight:700}
+.badge{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:700;vertical-align:middle}
+ul.check{list-style:none;margin:8px 0;padding:0}
+ul.check li{padding:7px 10px;border:1px solid #f3e5cf;border-radius:10px;margin:6px 0;background:#fffdf8}
+ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:0 0 auto}
+ul.check li.done span{text-decoration:line-through;color:var(--muted)}
+.progress{height:10px;background:#f3e5cf;border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.progress>div{height:100%;width:0;background:var(--green);transition:width .3s}
+.small{color:var(--muted);font-size:.9rem}
+textarea.notes{width:100%;min-height:130px;border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;background:#fffdf8;resize:vertical}
+.saved{color:var(--green);font-size:.88rem;min-height:1.2em}
+/* Book reader */
+.book{position:relative;background:linear-gradient(180deg,#fffdf6,#fff6e3);border:2px solid #e8cf9f;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin:0 0 14px}
+.book-head{padding:14px 18px 4px;text-align:center}
+.book-head h3{margin:0;color:#8d4e00;font-size:1.3rem}
+.book-head p{margin:2px 0 0;color:var(--muted)}
+.book-viewport{position:relative;padding:8px 52px 14px;touch-action:pan-y}
+.book-page{display:none;min-height:300px;max-height:62vh;overflow-y:auto;background:#fff;border:1px solid #f0ddc0;border-radius:12px;padding:18px 20px}
+.book-page.current{display:block;animation:turn .35s ease}
+@keyframes turn{from{opacity:.2;transform:translateX(24px)}to{opacity:1;transform:none}}
+.book-page h4{margin-top:0;color:var(--accent);font-size:1.15rem}
+.book-page ul{margin:8px 0;padding-left:20px}
+.book-page li{margin:6px 0}
+.exam-point{background:var(--soft);border-left:5px solid var(--accent);border-radius:8px;padding:10px 14px;margin-top:14px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:64px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:1.5rem;cursor:pointer;z-index:5;box-shadow:var(--shadow)}
+.arrow:active{transform:translateY(-50%) scale(.95)}
+.arrow.left{left:5px}.arrow.right{right:5px}
+.arrow:disabled{background:#d8c9ae;cursor:default}
+.book-foot{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px 16px;flex-wrap:wrap}
+.book-foot button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.92rem}
+.book-foot button.on{background:var(--accent2);color:#fff;border-color:var(--accent2);font-weight:700}
+.pageno{font-weight:700;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:24px 14px 40px;font-size:.92rem}
+@media (max-width:560px){
+  .book-viewport{padding:8px 46px 12px}
+  .book-page{padding:14px 15px;max-height:58vh}
+  th,td{padding:8px 5px;font-size:.92rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 Sem 5 Exam Space</h1>
+  <p>Osmania University · BSc MECs · Semester 5 · December 2026</p>
+  <p>All papers: <b>2:00 – 5:00 PM</b></p>
+  <div class="countdown" id="countdown">Loading countdown…</div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Subjects"></nav>
+
+<main id="main"></main>
+
+<footer>
+  Made for Ajay’s Sem 5 revision · Works offline · Your ticks and notes are saved in this browser (localStorage).<br>
+  All the best, Ajay! 💪
+</footer>
+
+<script>
+"use strict";
+/* ---------- Data ---------- */
+const PAPERS = [
+  {id:"english",     name:"English",           icon:"📖", date:"2026-12-15", label:"Tue 15 Dec 2026"},
+  {id:"second",      name:"Second Language",   icon:"🗣️", date:"2026-12-17", label:"Thu 17 Dec 2026"},
+  {id:"ge",          name:"Generic Elective",  icon:"🌐", date:"2026-12-19", label:"Sat 19 Dec 2026"},
+  {id:"electronics", name:"Electronics",       icon:"🔌", date:"2026-12-21", label:"Mon 21 Dec 2026"},
+  {id:"maths",       name:"Mathematics",       icon:"➗", date:"2026-12-23", label:"Wed 23 Dec 2026", sub:"Linear Algebra"},
+  {id:"cs",          name:"Computer Science",  icon:"💻", date:"2026-12-28", label:"Mon 28 Dec 2026", sub:"Programming in Java"}
+];
+
+const CHECKLISTS = {
+  english:["The Lotus — Toru Dutt (book below)","Solitude — Henry David Thoreau (book below)","Of Studies — Francis Bacon","One-word substitutes","Essay writing format + 1 practice essay","The Chimney Sweeper — William Blake","The Postmaster — Rabindranath Tagore","Ain’t I a Woman? — Sojourner Truth","Words often confused","Résumé writing format","Bury Me in a Free Land — Frances Harper","Homi Jehangir Bhabha — Enakshi Chatterjee","Knowledge Its Own End — John Henry Newman","Formal / informal vocabulary","Project report writing format","Revise all key lines the night before"],
+  second:["Confirm your Second Language subject","Unit-wise important questions list","Poetry / prose summaries","Grammar rules + practice","Letter / essay writing format","Previous paper practice (2–5 PM sitting)"],
+  ge:["Confirm your Generic Elective subject","Unit-wise syllabus list","Important questions (long + short)","Key definitions / diagrams","Previous paper practice (2–5 PM sitting)"],
+  electronics:["Digital Electronics — number systems & Boolean algebra","Logic gates, K-maps, combinational circuits","Sequential circuits: flip-flops, counters, registers","Electronic & Instrumentation basics","Transducers and measurement instruments","Important diagrams practice","Previous paper practice (2–5 PM sitting)"],
+  maths:["Unit I: Vector spaces, subspaces, span","Unit I: Linear dependence / independence, basis & dimension","Unit I: Dimension of sum of subspaces ⭐","Unit II: Linear transformations, range & kernel","Unit II: Rank–Nullity theorem ⭐","Unit II: Inverse, isomorphism, composition","Unit III: Matrix of a linear transformation","Unit III: Rank / nullity of a matrix, row rank = column rank","Unit IV: Solving AX = 0 and AX = B","Unit IV: Eigenvalues & eigenvectors (3×3) ⭐","Unit IV: Inner product spaces, Cauchy–Schwarz ⭐","Unit IV: Orthogonality, triangle inequality","Theorem statements revision (write from memory)"],
+  cs:["Java basics: JVM, data types, operators","Classes, objects, constructors","Inheritance, polymorphism, abstraction","Interfaces & packages","Exception handling","Strings & arrays","Multithreading basics","File handling / I/O basics","Important programs practice (write by hand)","Previous paper practice (2–5 PM sitting)"]
+};
+
+const BOOKS = {
+  lotus:{
+    title:"The Lotus", author:"by Toru Dutt · English Unit 1",
+    pages:[
+      {h:"Page 1 — Summary", body:`<p>Love comes to Flora, the goddess of flowers, with a problem. Two flowers are fighting for the crown — the <b>rose</b> and the <b>lily</b>. Each one says, “I am the best flower.”</p><ul><li>Love asks Flora to end this fight.</li><li>Love wants one flower that has the best of both.</li><li>Flora creates a new flower — the <b>lotus</b>.</li><li>The lotus becomes the queen of all flowers.</li></ul>`, point:"One-line summary: Flora joins the rose and the lily to make the lotus, the queen of flowers."},
+      {h:"Page 2 — Love asks Flora", body:`<ul><li>The <b>rose</b> is red, sweet and loved by everyone.</li><li>The <b>lily</b> is white, tall and full of stately grace (royal beauty).</li><li>Both flowers want to be the queen of flowers.</li><li>This rivalry (fight) troubles Love.</li><li>So Love goes to Flora and asks for help.</li></ul>`, point:"Rose = sweetness and love. Lily = grace and purity. Remember this pair for the exam."},
+      {h:"Page 3 — Love’s wish", body:`<ul><li>Love does not want only the rose.</li><li>Love does not want only the lily.</li><li>Love wants <b>both qualities in one flower</b>:</li><li>the <b>sweetness</b> of the rose, and</li><li>the <b>stately grace</b> of the lily.</li></ul>`, point:"Key idea: true beauty is a balance — sweetness + grace together."},
+      {h:"Page 4 — Flora creates the lotus", body:`<ul><li>Flora listens to Love’s wish.</li><li>She takes the <b>rose-red</b> colour from the rose.</li><li>She takes the <b>lily-white</b> colour from the lily.</li><li>She joins them and creates a new flower.</li><li>The new flower is the <b>lotus</b> — red and white together.</li></ul>`, point:"Symbolism: the lotus = unity. Two opposite qualities joined in one flower."},
+      {h:"Page 5 — Lotus crowned queen", body:`<ul><li>The lotus is crowned the <b>queen of flowers</b>.</li><li>The rose and the lily accept her as queen.</li><li>The fight ends. Peace comes.</li></ul><p><b>Theme:</b> unity, balance, and Indian pride — the lotus is India’s national flower.</p><p><b>Answer structure:</b> Introduction (poet + poem) → the rivalry → Love’s wish → Flora creates the lotus → theme &amp; conclusion.</p>`, point:"Write the answer in this order and quote: “rose-red” and “lily-white”."}
+    ],
+    notes:`<h3>Exam notes — The Lotus</h3>
+      <p><b>Poet:</b> Toru Dutt, an Indian poet who wrote in English. The poem is a sonnet-like lyric with a small story.</p>
+      <p><b>Themes:</b> unity of opposites, balance of sweetness and grace, beauty, peace after rivalry, pride in India (lotus = national flower).</p>
+      <p><b>Symbolism:</b> Rose = love &amp; sweetness · Lily = purity &amp; stately grace · Lotus = perfect union of both.</p>
+      <p><b>Key lines / phrases:</b> “rose-red”, “lily-white”, the lotus crowned “queen” of flowers.</p>
+      <p><b>Long-answer structure:</b> 1) About the poet 2) The rose–lily rivalry 3) Love’s request to Flora 4) Creation of the lotus 5) Theme and conclusion.</p>`
+  },
+  solitude:{
+    title:"Solitude", author:"by Henry David Thoreau · English Unit 1",
+    pages:[
+      {h:"Page 1 — Summary", body:`<p><b>Henry David Thoreau</b> went to live alone in a small cabin near <b>Walden Pond</b>, in the forest.</p><ul><li>He lived close to nature, away from the town.</li><li>People asked him, “Are you not lonely?”</li><li>He said: <b>No. I am never lonely in nature.</b></li><li>Solitude (being alone) gave him peace and self-knowledge.</li></ul>`, point:"Main idea: solitude is not loneliness. Alone with nature, Thoreau feels complete."},
+      {h:"Page 2 — Why he leaves the town", body:`<ul><li>Town life is full of noise, hurry and empty talk.</li><li>People meet daily, but they do not truly connect.</li><li>Thoreau wants a simple, quiet life.</li><li>He wants time to think and to know himself.</li><li>So he builds a cabin at Walden Pond.</li></ul>`, point:"He leaves society to find truth, not to escape life."},
+      {h:"Page 3 — Nature is his company", body:`<ul><li>The pond, trees, birds and rain are his companions.</li><li>Nature speaks to him without words.</li><li>He feels a “sweet and beneficent society in Nature”.</li><li>Every sound and season keeps him company.</li><li>So he is alone, but never lonely.</li></ul>`, point:"Key line idea: in nature there is a sweet, kind society — better than human crowds."},
+      {h:"Page 4 — Lonely in a crowd, happy alone", body:`<ul><li>In a crowd, people can still feel lonely.</li><li>Talking a lot does not remove loneliness.</li><li>True company needs a true connection.</li><li>Alone in nature, Thoreau feels connected and calm.</li><li>So: <b>loneliness ≠ solitude</b>.</li></ul>`, point:"Exam contrast: Loneliness = pain of being alone. Solitude = joy of being alone."},
+      {h:"Page 5 — What solitude gives him", body:`<ul><li>Peace of mind and clear thinking.</li><li>Self-knowledge — he understands himself.</li><li>Freedom from society’s pressure.</li><li>A deep bond with nature.</li></ul><p><b>Answer structure:</b> Introduction (Thoreau + Walden) → why he left town → nature as companion → society vs solitude → conclusion.</p>`, point:"Conclusion line: solitude makes a person complete, not empty."}
+    ],
+    notes:`<h3>Exam notes — Solitude</h3>
+      <p><b>Author:</b> Henry David Thoreau, American writer. “Solitude” is a chapter from his book <i>Walden</i>.</p>
+      <p><b>Themes:</b> solitude vs loneliness, nature as companion, simple living, self-knowledge, criticism of empty social life.</p>
+      <p><b>Key ideas:</b> “sweet and beneficent society in Nature”; a man can be lonely in a crowd; nature never leaves us alone.</p>
+      <p><b>Long-answer structure:</b> 1) About Thoreau &amp; Walden Pond 2) Why he left the town 3) Nature as his company 4) Lonely crowd vs happy solitude 5) Conclusion.</p>`
+  }
+};
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* ---------- Countdown ---------- */
+function paperTime(p){ return new Date(p.date+"T14:00:00+05:30"); }
+function tickCountdown(){
+  const now=new Date();
+  const next=PAPERS.find(p=>paperTime(p)>now);
+  const el=$("#countdown");
+  document.querySelectorAll("tr[data-paper]").forEach(tr=>{
+    tr.classList.toggle("next", !!next && tr.dataset.paper===next.id);
+    const b=tr.querySelector(".next-badge");
+    if(b) b.style.display=(next&&tr.dataset.paper===next.id)?"inline-block":"none";
+  });
+  if(!next){ el.innerHTML="🎉 All Sem 5 papers are done. Well done, Ajay!"; return; }
+  let diff=paperTime(next)-now;
+  const d=Math.floor(diff/864e5), h=Math.floor(diff/36e5)%24,
+        m=Math.floor(diff/6e4)%60, s=Math.floor(diff/1e3)%60;
+  el.innerHTML="Next paper: <b>"+next.icon+" "+esc(next.name)+"</b> · "+next.label+", 2–5 PM<br>"+
+    "<b>"+d+"</b> days <b>"+h+"</b> hrs <b>"+m+"</b> min <b>"+s+"</b> sec to go";
+}
+setInterval(tickCountdown,1000);
+
+/* ---------- Book reader ---------- */
+function bookHTML(key){
+  const b=BOOKS[key];
+  const pages=b.pages.map((p,i)=>
+    `<div class="book-page${i===0?" current":""}" data-page="${i}">
+       <h4>${esc(p.h)}</h4>${p.body}
+       <div class="exam-point"><b>⭐ Exam point:</b> ${esc(p.point)}</div>
+     </div>`).join("");
+  const nums=b.pages.map((_,i)=>
+    `<button type="button" data-goto="${i}" class="${i===0?"on":""}">${i+1}</button>`).join("");
+  return `<div class="book" data-book="${key}">
+    <div class="book-head"><h3>📕 ${esc(b.title)}</h3><p>${esc(b.author)}</p></div>
+    <div class="book-viewport">
+      <button type="button" class="arrow left" data-dir="-1" aria-label="Previous page">‹</button>
+      ${pages}
+      <button type="button" class="arrow right" data-dir="1" aria-label="Next page">›</button>
+    </div>
+    <div class="book-foot">
+      <button type="button" data-dir="-1">← Back</button>
+      <span class="pageno">Page 1 of ${b.pages.length}</span>
+      ${nums}
+      <button type="button" data-dir="1">Turn page →</button>
+    </div>
+  </div>
+  <div class="card">${b.notes}</div>`;
+}
+function initBook(bookEl){
+  const pages=[...bookEl.querySelectorAll(".book-page")];
+  const nums=[...bookEl.querySelectorAll("[data-goto]")];
+  const label=bookEl.querySelector(".pageno");
+  const arrows=[...bookEl.querySelectorAll(".arrow")];
+  let cur=0;
+  function show(i){
+    cur=Math.max(0,Math.min(pages.length-1,i));
+    pages.forEach((p,j)=>p.classList.toggle("current",j===cur));
+    nums.forEach((n,j)=>n.classList.toggle("on",j===cur));
+    label.textContent="Page "+(cur+1)+" of "+pages.length;
+    arrows[0].disabled=cur===0;
+    arrows[1].disabled=cur===pages.length-1;
+  }
+  bookEl.querySelectorAll("[data-dir]").forEach(btn=>
+    btn.addEventListener("click",()=>show(cur+Number(btn.dataset.dir))));
+  nums.forEach(n=>n.addEventListener("click",()=>show(Number(n.dataset.goto))));
+  let startX=null;
+  const vp=bookEl.querySelector(".book-viewport");
+  vp.addEventListener("touchstart",e=>{startX=e.touches[0].clientX;},{passive:true});
+  vp.addEventListener("touchend",e=>{
+    if(startX===null) return;
+    const dx=e.changedTouches[0].clientX-startX;
+    if(Math.abs(dx)>45) show(cur+(dx<0?1:-1));
+    startX=null;
+  },{passive:true});
+  bookEl.tabIndex=0;
+  bookEl.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight") show(cur+1);
+    if(e.key==="ArrowLeft") show(cur-1);
+  });
+  show(0);
+}
+
+/* ---------- Subject sections ---------- */
+function checklistHTML(id){
+  const items=CHECKLISTS[id]||[];
+  const saved=store.get("check-"+id,{});
+  const lis=items.map((t,i)=>{
+    const done=!!saved[i];
+    return `<li class="${done?"done":""}"><label>
+      <input type="checkbox" data-check="${id}" data-i="${i}" ${done?"checked":""}>
+      <span>${esc(t)}</span></label></li>`;
+  }).join("");
+  return `<div class="card"><h3>✅ Revision checklist</h3>
+    <div class="progress"><div id="bar-${id}"></div></div>
+    <p class="small" id="prog-${id}"></p>
+    <ul class="check">${lis}</ul></div>`;
+}
+function notesHTML(id,name){
+  return `<div class="card"><h3>📝 My ${esc(name)} notes</h3>
+    <textarea class="notes" id="notes-${id}" placeholder="Write your own notes here… they save automatically in this browser."></textarea>
+    <p class="saved" id="saved-${id}"></p></div>`;
+}
+function timetableHTML(){
+  const rows=PAPERS.map(p=>`<tr data-paper="${p.id}">
+    <td>${p.label}</td>
+    <td>${p.icon} <b>${esc(p.name)}</b>${p.sub?" — "+esc(p.sub):""}
+      <span class="badge next-badge" style="display:none">NEXT</span></td>
+    <td>2:00 – 5:00 PM</td></tr>`).join("");
+  return `<div class="card"><h2>🗓️ Exam timetable</h2>
+    <p class="small">Osmania University BSc (CBCS) Semester-V (Regular) Examinations, December 2026 — re-schedule timetable.</p>
+    <table><tr><th>Date</th><th>Paper</th><th>Time</th></tr>${rows}</table></div>`;
+}
+function englishExtra(){
+  return bookHTML("lotus")+bookHTML("solitude")+
+  `<div class="card"><h3>📋 English syllabus — Units 1 to 3</h3>
+    <p><b>Unit 1:</b> The Lotus (Toru Dutt) · Solitude (Henry David Thoreau) · Of Studies (Francis Bacon) · One-word substitutes · Essay writing</p>
+    <p><b>Unit 2:</b> The Chimney Sweeper (William Blake) · The Postmaster (Rabindranath Tagore) · Ain’t I a Woman? (Sojourner Truth) · Words often confused · Résumé writing</p>
+    <p><b>Unit 3:</b> Bury Me in a Free Land (Frances Harper) · Homi Jehangir Bhabha (Enakshi Chatterjee) · Knowledge Its Own End (John Henry Newman) · Formal / informal vocabulary · Project report writing</p>
+    <p class="small">Grammar and writing formats are fast marks — practise one essay and one résumé before the exam.</p></div>`;
+}
+function mathsExtra(){
+  return `<div class="card"><h3>📋 Linear Algebra syllabus — unit-wise</h3>
+    <p><b>Unit I — Vector Spaces:</b> vector spaces, subspaces, span / linear combinations, linear dependence &amp; independence, basis &amp; dimension, dimension formula for sum of subspaces.</p>
+    <p><b>Unit II — Linear Transformations:</b> linear transformations, range &amp; kernel, rank–nullity theorem, inverse / isomorphism, L(U,V), composition.</p>
+    <p><b>Unit III — Matrices:</b> matrix of a linear transformation, matrix operations, rank &amp; nullity of a matrix, row rank = column rank.</p>
+    <p><b>Unit IV — Systems, Eigenvalues &amp; Inner Product Spaces:</b> row operations, AX = 0 and AX = B, eigenvalues &amp; eigenvectors, diagonalization basics, Wronskians, inner product spaces, Cauchy–Schwarz inequality, triangle inequality, orthogonality.</p>
+    <div class="exam-point"><b>⭐ High-yield:</b> Rank–Nullity theorem · Dimension of sum of subspaces · Cauchy–Schwarz inequality · Numericals: basis/dimension, matrix of a transformation, solving AX = B, eigenvalues of a 3×3 matrix.</div>
+    <p class="small">Syllabus source: Gemini Hydrogen summary added to Ajay’s Maths notes (12 Dec 2026) — please match it once with your college syllabus.</p></div>`;
+}
+function genericExtra(p){
+  const tips={
+    second:"Tell your teacher your Second Language subject and the important questions will be added here. Till then: revise unit summaries, grammar, and the letter/essay format.",
+    ge:"Confirm your Generic Elective subject name, then list its units here. Focus on definitions, diagrams and previous-paper questions.",
+    electronics:"Draw every circuit diagram by hand at least twice. In Electronics, neat labelled diagrams fetch full marks.",
+    cs:"Write programs by hand on paper — in the exam hall there is no compiler. Practise syntax, output questions and short programs."
+  };
+  return `<div class="card"><h3>🎯 Study focus</h3><p>${esc(tips[p.id]||"")}</p>
+    <p class="small">Daily rule: morning learn · afternoon write practice at exam time (2–5 PM) · evening revise · sleep by 10:30 PM.</p></div>`;
+}
+
+function build(){
+  const tabs=$("#tabs"), main=$("#main");
+  PAPERS.forEach((p,idx)=>{
+    const btn=document.createElement("button");
+    btn.type="button"; btn.textContent=p.icon+" "+p.name;
+    btn.className=idx===0?"active":"";
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll("#tabs button").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("section.subject").forEach(s=>s.classList.remove("active"));
+      document.getElementById("sec-"+p.id).classList.add("active");
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    tabs.appendChild(btn);
+
+    const sec=document.createElement("section");
+    sec.className="subject"+(idx===0?" active":"");
+    sec.id="sec-"+p.id;
+    let extra="";
+    if(p.id==="english") extra=englishExtra();
+    else if(p.id==="maths") extra=mathsExtra();
+    else extra=genericExtra(p);
+    sec.innerHTML=
+      (idx===0?timetableHTML():"")+
+      `<div class="card"><h2>${p.icon} ${esc(p.name)}${p.sub?" — "+esc(p.sub):""}</h2>
+       <p><b>Exam:</b> ${p.label}, 2:00 – 5:00 PM</p></div>`+
+      extra+
+      checklistHTML(p.id)+
+      notesHTML(p.id,p.name);   /* notes box stays at the very bottom */
+    main.appendChild(sec);
+  });
+
+  /* checklist saving + progress */
+  function refreshProgress(id){
+    const boxes=[...document.querySelectorAll(`input[data-check="${id}"]`)];
+    const done=boxes.filter(b=>b.checked).length;
+    const bar=document.getElementById("bar-"+id), txt=document.getElementById("prog-"+id);
+    if(bar) bar.style.width=(boxes.length?Math.round(done/boxes.length*100):0)+"%";
+    if(txt) txt.textContent=done+" of "+boxes.length+" topics done"+(done===boxes.length&&boxes.length?" — full revision complete! 🎉":"");
+  }
+  document.querySelectorAll("input[data-check]").forEach(box=>{
+    box.addEventListener("change",()=>{
+      const id=box.dataset.check, saved=store.get("check-"+id,{});
+      saved[box.dataset.i]=box.checked;
+      store.set("check-"+id,saved);
+      box.closest("li").classList.toggle("done",box.checked);
+      refreshProgress(id);
+    });
+  });
+  PAPERS.forEach(p=>refreshProgress(p.id));
+
+  /* notes saving */
+  PAPERS.forEach(p=>{
+    const ta=document.getElementById("notes-"+p.id);
+    const msg=document.getElementById("saved-"+p.id);
+    ta.value=store.get("notes-"+p.id,"");
+    let t;
+    ta.addEventListener("input",()=>{
+      store.set("notes-"+p.id,ta.value);
+      msg.textContent="Saved ✓";
+      clearTimeout(t); t=setTimeout(()=>msg.textContent="",2000);
+    });
+  });
+
+  document.querySelectorAll(".book").forEach(initBook);
+  tickCountdown();
+}
+build();
+</script>
+</body>
+</html>
