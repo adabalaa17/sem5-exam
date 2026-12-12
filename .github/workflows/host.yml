@@ -1,0 +1,23 @@
+name: Host exam website via Cloudflare tunnel
+on:
+  workflow_dispatch:
+jobs:
+  host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Serve website and open Cloudflare quick tunnel
+        run: |
+          python3 -m http.server 8000 &
+          curl -L -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+          chmod +x cloudflared
+          ./cloudflared tunnel --url http://localhost:8000 > tunnel.log 2>&1 &
+          for i in $(seq 1 60); do
+            URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' tunnel.log | head -1)
+            if [ -n "$URL" ]; then echo "WEBSITE_URL=$URL" | tee -a "$GITHUB_STEP_SUMMARY"; break; fi
+            sleep 2
+          done
+          cat tunnel.log
+          echo "Hosting... open the WEBSITE_URL above."
+          sleep 21000
